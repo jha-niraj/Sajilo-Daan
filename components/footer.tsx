@@ -1,94 +1,91 @@
-"use client"
 
-import Link from "next/link";
-import { Button } from "./ui/button";
+import React from "react";
 
 const Footer = () => {
-    const footerLinks = {
-        Product: [
-            { name: "Features", href: "#features" },
-            { name: "Pricing", href: "#pricing" },
-            { name: "How it Works", href: "#how-it-works" },
-            { name: "Community", href: "#community" }
-        ],
-        Company: [
-            { name: "About Us", href: "/about" },
-            { name: "Blog", href: "/blog" },
-            { name: "Careers", href: "/careers" },
-            { name: "Contact", href: "/contact" }
-        ],
-        Support: [
-            { name: "Help Center", href: "/help" },
-            { name: "Documentation", href: "/docs" },
-            { name: "API Reference", href: "/api" },
-            { name: "Status", href: "/status" }
-        ],
-        Legal: [
-            { name: "Privacy Policy", href: "/privacy" },
-            { name: "Terms of Service", href: "/terms" },
-            { name: "Cookie Policy", href: "/cookies" },
-            { name: "GDPR", href: "/gdpr" }
-        ]
-    };
-
     return (
-        <footer className="bg-neutral-900 text-white py-16">
-            <div className="container mx-auto px-4 md:px-6 max-w-7xl">
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-8 mb-12">
-                    <div className="lg:col-span-2">
-                        <Link href="/" className="flex items-center gap-2 mb-4">
-                            <div className="w-8 h-8 bg-gradient-to-br from-teal-500 to-emerald-600 rounded-lg flex items-center justify-center">
-                                <span className="text-white font-bold text-lg">V</span>
-                            </div>
-                            <span className="font-bold text-xl tracking-tight">ValidateX</span>
-                        </Link>
-                        <p className="text-neutral-400 mb-6 max-w-sm">
-                            Empowering innovators worldwide with blockchain-powered idea validation and community feedback.
+        <footer className="w-full bg-background py-16 border-t border-border">
+            <div className="container px-4 sm:px-6 lg:px-8 mx-auto">
+                <div className="grid md:grid-cols-4 gap-8 mb-8">
+                    {/* About */}
+                    <div>
+                        <h4 className="font-semibold text-foreground mb-4">About</h4>
+                        <p className="text-sm text-muted-foreground mb-4">
+                            A Nepal-first crowdfunding platform connecting verified local fundraisers with donors worldwide.
                         </p>
-                        <div className="flex gap-4">
-                            <Button size="sm" variant="ghost" className="p-2 hover:bg-neutral-800">
-                                <span className="sr-only">Twitter</span>
-                                🐦
-                            </Button>
-                            <Button size="sm" variant="ghost" className="p-2 hover:bg-neutral-800">
-                                <span className="sr-only">LinkedIn</span>
-                                💼
-                            </Button>
-                            <Button size="sm" variant="ghost" className="p-2 hover:bg-neutral-800">
-                                <span className="sr-only">GitHub</span>
-                                💻
-                            </Button>
+                        <p className="text-sm text-muted-foreground">
+                            Contact: <span className="text-primary">hello@nepaligiving.org</span>
+                        </p>
+                    </div>
+
+                    {/* How it Works */}
+                    <div>
+                        <h4 className="font-semibold text-foreground mb-4">How it Works</h4>
+                        <ul className="space-y-2 text-sm text-muted-foreground">
+                            <li><a href="#how-it-works" className="hover:text-primary transition-colors">Create campaign</a></li>
+                            <li><a href="#featured-campaigns" className="hover:text-primary transition-colors">Browse campaigns</a></li>
+                            <li><a href="#trust" className="hover:text-primary transition-colors">Verification process</a></li>
+                            <li><a href="#fees" className="hover:text-primary transition-colors">Fee policy</a></li>
+                        </ul>
+                    </div>
+
+                    {/* Support */}
+                    <div>
+                        <h4 className="font-semibold text-foreground mb-4">Support</h4>
+                        <ul className="space-y-2 text-sm text-muted-foreground">
+                            <li><a href="/help" className="hover:text-primary transition-colors">Help Center</a></li>
+                            <li><a href="/privacy" className="hover:text-primary transition-colors">Privacy Policy</a></li>
+                            <li><a href="/terms" className="hover:text-primary transition-colors">Terms of Service</a></li>
+                            <li><a href="/contact" className="hover:text-primary transition-colors">Contact Us</a></li>
+                        </ul>
+                    </div>
+
+                    {/* Newsletter */}
+                    <div>
+                        <h4 className="font-semibold text-foreground mb-4">Stay Updated</h4>
+                        <p className="text-sm text-muted-foreground mb-4">
+                            Get notified when we launch
+                        </p>
+                        <div className="flex">
+                            <input
+                                type="email"
+                                placeholder="Enter email"
+                                className="flex-1 px-3 py-2 text-sm border border-border rounded-l-lg focus:outline-none focus:ring-1 focus:ring-primary bg-background"
+                            />
+                            <button className="px-4 py-2 bg-primary text-primary-foreground text-sm rounded-r-lg hover:bg-primary/90 transition-colors">
+                                Notify me
+                            </button>
                         </div>
                     </div>
-                    {
-                        Object.entries(footerLinks).map(([category, links]) => (
-                            <div key={category}>
-                                <h3 className="font-semibold mb-4">{category}</h3>
-                                <ul className="space-y-2">
-                                    {
-                                        links.map((link) => (
-                                            <li key={link.name}>
-                                                <Link
-                                                    href={link.href}
-                                                    className="text-neutral-400 hover:text-white transition-colors"
-                                                >
-                                                    {link.name}
-                                                </Link>
-                                            </li>
-                                        ))
-                                    }
-                                </ul>
-                            </div>
-                        ))
-                    }
                 </div>
-                <hr className="border-neutral-800 mb-8" />
-                <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-                    <p className="text-neutral-400 text-sm">
-                        © 2024 ValidateX. All rights reserved.
-                    </p>
-                    <p className="text-neutral-400 text-sm">
-                        Made with ❤️ for innovators worldwide
+
+                {/* Payment Icons */}
+                <div className="flex justify-center items-center gap-6 py-6 border-t border-b border-border">
+                    <div className="flex items-center gap-3 text-xs text-muted-foreground">
+                        <span>Supported payments:</span>
+                        <div className="flex items-center gap-2">
+                            <div className="w-8 h-6 bg-primary/10 rounded flex items-center justify-center">
+                                <span className="text-xs font-bold text-primary">eS</span>
+                            </div>
+                            <div className="w-8 h-6 bg-primary/10 rounded flex items-center justify-center">
+                                <span className="text-xs font-bold text-primary">Kh</span>
+                            </div>
+                            <div className="w-8 h-6 bg-primary/10 rounded flex items-center justify-center">
+                                <span className="text-xs font-bold text-primary">cIPS</span>
+                            </div>
+                            <div className="w-8 h-6 bg-primary/10 rounded flex items-center justify-center">
+                                <span className="text-xs font-bold text-primary">RPay</span>
+                            </div>
+                            <div className="w-8 h-6 bg-primary/10 rounded flex items-center justify-center">
+                                <span className="text-xs font-bold text-primary">$$</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                {/* Copyright */}
+                <div className="text-center pt-6">
+                    <p className="text-sm text-muted-foreground">
+                        © 2024 NepaliGiving — Registered in Nepal. Built with ❤️ for Nepal.
                     </p>
                 </div>
             </div>
